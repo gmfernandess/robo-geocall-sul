@@ -4,7 +4,7 @@ import re
 import sys
 import time
 import random
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import openpyxl
 from playwright.sync_api import sync_playwright
@@ -21,6 +21,15 @@ ARQ_ENVIADOS = "espelho_enviados.json"
 DIAS_ATIVOS = getattr(config, "DIAS_ATIVOS", [0, 1, 2, 3, 4, 5])
 # WhatsApp usado só pelo espelho (pasta sessao_whatsapp_<nome>). A cobrança usa a sessão padrão.
 SESSAO_ESPELHO = getattr(config, "SESSAO_ESPELHO", "espelho")
+# 0 = espelho do dia (Oeste). 1 = espelho do dia seguinte (Sul, enviado à noite).
+DIAS_A_FRENTE = getattr(config, "DIAS_A_FRENTE", 0)
+# No plano de amanhã nada foi validado ainda, então a trava do lilás fica desligada.
+IGNORAR_LILAS = getattr(config, "ESPELHO_IGNORAR_LILAS", DIAS_A_FRENTE > 0)
+
+
+def data_alvo():
+    """Dia a que o espelho se refere (hoje + DIAS_A_FRENTE)."""
+    return datetime.now() + timedelta(days=DIAS_A_FRENTE)
 
 # Nome (como aparece na grade) de uma equipe que sempre exista, só para abrir o menu.
 # Qualquer barra verde serve: o relatório vem da unidade inteira.
@@ -73,7 +82,7 @@ def carregar_enviados():
     try:
         with open(ARQ_ENVIADOS, encoding="utf-8") as f:
             d = json.load(f)
-        if d.get("data") == f"{datetime.now():%Y-%m-%d}":
+        if d.get("data") == f"{data_alvo():%Y-%m-%d}":
             return set(d.get("chaves", []))
     except Exception:
         pass
@@ -82,7 +91,7 @@ def carregar_enviados():
 
 def salvar_enviados(chaves):
     with open(ARQ_ENVIADOS, "w", encoding="utf-8") as f:
-        json.dump({"data": f"{datetime.now():%Y-%m-%d}", "chaves": sorted(chaves)}, f)
+        json.dump({"data": f"{data_alvo():%Y-%m-%d}", "chaves": sorted(chaves)}, f)
 
 
 # ---------- relatório ----------
@@ -135,7 +144,7 @@ def gerar_arquivo(oficial, equipes, grupos, cab, titulos):
     for i, w in enumerate([22, 24, 8, 14, 26, 22, 18, 16, 28, 14, 14, 36, 20, 16, 22, 14, 40]):
         ws.column_dimensions[openpyxl.utils.get_column_letter(i + 1)].width = w
     seguro = "".join(c if c.isalnum() else "_" for c in oficial["nome"])[:40]
-    caminho = os.path.join(PASTA, f"ESPELHO_{seguro}_{datetime.now():%Y-%m-%d}.xlsx")
+    caminho = os.path.join(PASTA, f"ESPELHO_{seguro}_{data_alvo():%Y-%m-%d}.xlsx")
     wb.save(caminho)
     return caminho
 
@@ -176,13 +185,16 @@ def ler_lilas(page):
 
 
 def baixar_relatorio(page):
-    page.goto(URL)
+    page.goto(URL, timeout=90000, wait_until="domcontentloaded")
     fazer_login(page)
-    abrir_plano_diario(page)
+    abrir_plano_diario(page, DIAS_A_FRENTE)
     page.wait_for_timeout(3000)
-    lilas = ler_lilas(page)
-    pend = sorted(k for k, v in lilas.items() if v > 0)
-    log(f"{len(pend)} equipes ainda com lilás (não validadas)")
+    if IGNORAR_LILAS:
+        pend = []
+    else:
+        lilas = ler_lilas(page)
+        pend = sorted(k for k, v in lilas.items() if v > 0)
+        log(f"{len(pend)} equipes ainda com lilás (não validadas)")
     page.wait_for_timeout(1000)
     f = next(fr for fr in page.frames if fr.locator("tr.tvRow").count() > 0)
     barra = None
@@ -200,7 +212,7 @@ def baixar_relatorio(page):
     with page.expect_download(timeout=120000) as info:
         item.first.click()
     dl = info.value
-    caminho = os.path.join(PASTA, f"GERAL_{datetime.now():%Y-%m-%d_%H%M}_{dl.suggested_filename}")
+    caminho = os.path.join(PASTA, f"GERAL_{data_alvo():%Y-%m-%d}_{datetime.now():%H%M}_{dl.suggested_filename}")
     dl.save_as(caminho)
     return caminho, set(pend)
 
@@ -307,7 +319,7 @@ def enviar_arquivo(wpp, telefone, caminho, legenda):
 
 
 def main():
-    hoje = datetime.now()
+    hoje = data_alvo()  # dia a que o espelho se refere
     if hoje.weekday() not in DIAS_ATIVOS and "--forcar" not in sys.argv:
         log("dia inativo, nada a fazer")
         return
@@ -353,7 +365,7 @@ def main():
                 problemas.append((o["nome"], "ainda tem ordem não validada (lilás), não enviado"))
                 continue
             if not eqs:
-                problemas.append((o["nome"], f'matrícula "{o["matricula"]}" não está no relatório de hoje'))
+                problemas.append((o["nome"], f'matrícula "{o["matricula"]}" não está no relatório de {hoje:%d/%m}'))
                 continue
             envios.append((o, gerar_arquivo(o, eqs, grupos, cab, titulos)))
         log(f"{ja_tinham} já receberam hoje; {len(envios)} arquivos gerados; {len(problemas)} oficiais sem espelho")
@@ -369,7 +381,8 @@ def main():
             falhas = []
             for o, arq in lista:
                 tel = TELEFONE_TESTE or o["tel"]
-                legenda = f"Bom dia, {o['nome'].split()[0].title()}! Segue o seu espelho de {hoje:%d/%m/%Y}."
+                saudacao = "Bom dia" if DIAS_A_FRENTE == 0 else "Boa noite"
+                legenda = f"{saudacao}, {o['nome'].split()[0].title()}! Segue o seu espelho de {hoje:%d/%m/%Y}."
                 try:
                     ok, msg = enviar_arquivo(wpp, tel, arq, legenda)
                 except Exception as e:

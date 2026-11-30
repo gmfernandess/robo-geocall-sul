@@ -1,5 +1,5 @@
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from config import URL, USUARIO, SENHA, COR_VERDE_AGUA, COR_AMARELO
 
@@ -28,17 +28,41 @@ def fazer_login(page):
     frame.get_by_text("Planejamento", exact=True).first.wait_for(state="visible", timeout=30000)
 
 
-def abrir_plano_diario(page):
+def abrir_plano_diario(page, dias_a_frente=0):
+    """Abre o Plano Diário do dia (hoje + dias_a_frente) e clica em Busca."""
     frame = page.frame_locator("iframe[name='mainFrame']")
     frame.get_by_text("Planejamento", exact=True).first.click()
     frame.get_by_text("Plano Diário", exact=True).click(force=True)
 
     hoje = datetime.now()
-    data_hoje = hoje.strftime("%d/%m/%Y")
+    data_alvo = (hoje + timedelta(days=dias_a_frente)).strftime("%d/%m/%Y")
     campo_data = frame.locator(f"input[value*='/{hoje.year}'], input[name*='data']").first
     campo_data.wait_for(state="visible", timeout=15000)
-    if data_hoje not in campo_data.input_value():
-        campo_data.fill(data_hoje)
+    if data_alvo not in campo_data.input_value():
+        if dias_a_frente == 0:
+            campo_data.fill(data_alvo)
+        else:
+            def _data_ok():
+                return data_alvo in campo_data.input_value()
+
+            # 1) preenche o texto inteiro e sai do campo, para a tela registrar a mudança
+            campo_data.click()
+            campo_data.press("Control+A")
+            campo_data.fill(data_alvo)
+            campo_data.press("Tab")
+            page.wait_for_timeout(800)
+            if not _data_ok():
+                # 2) campo com máscara: apaga e digita só os números (a máscara põe as barras)
+                campo_data.click()
+                campo_data.press("Control+A")
+                campo_data.press("Backspace")
+                campo_data.type(data_alvo.replace("/", ""), delay=80)
+                campo_data.press("Tab")
+                page.wait_for_timeout(800)
+            if not _data_ok():
+                raise RuntimeError(f"não consegui colocar a data {data_alvo} no Plano Diário "
+                                   f"(campo ficou com '{campo_data.input_value()}')")
+    print(f"   Data do Plano Diário: {campo_data.input_value()}")
 
     botao_busca = frame.get_by_text("Busca", exact=True).last
     for tentativa in range(1, 4):

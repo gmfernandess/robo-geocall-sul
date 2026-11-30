@@ -33,7 +33,12 @@ FORCAR_ENVIO_TESTE = False
 # --- Execução automática ---
 MODO_AUTOMATICO = True          # True = nunca pede Enter
 ARQUIVO_REGISTRO = "cobrancas.json"
-DIAS_ATIVOS = [0, 1, 2, 3, 4, 5]   # segunda a sabado
+DIAS_ATIVOS = [0, 1, 2, 3, 4, 5]   # segunda a sabado (0 = segunda ... 6 = domingo)
+
+# --- Espelho ---
+# 1 = o espelho enviado à noite é o do dia seguinte (Sul). 0 = espelho do próprio dia.
+# DIAS_ATIVOS vale para o dia do espelho: domingo 19h envia a segunda; sábado 19h (domingo) não envia.
+DIAS_A_FRENTE = 1
 
 # --- Quando cobrar cada tipo (hora cheia) ---
 HORARIOS_VERDE_AGUA = [8, 9]               # validado, não sincronizou
