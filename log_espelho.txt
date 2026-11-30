@@ -1,0 +1,182 @@
+Traceback (most recent call last):
+  File "C:\Users\gusta\Documents\TCM - Sul\espelho.py", line 415, in <module>
+    main()
+  File "C:\Users\gusta\Documents\TCM - Sul\espelho.py", line 327, in main
+    ofs = carregar_oficiais()
+          ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\Documents\TCM - Sul\espelho.py", line 58, in carregar_oficiais
+    ws = openpyxl.load_workbook(ARQUIVO_PLANILHA, data_only=True).active
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\Documents\TCM - Sul\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 346, in load_workbook
+    reader = ExcelReader(filename, read_only, keep_vba,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\Documents\TCM - Sul\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 123, in __init__
+    self.archive = _validate_archive(fn)
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\Documents\TCM - Sul\.venv\Lib\site-packages\openpyxl\reader\excel.py", line 95, in _validate_archive
+    archive = ZipFile(filename, 'r')
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\AppData\Local\Programs\Python\Python311\Lib\zipfile.py", line 1294, in __init__
+    self.fp = io.open(file, filemode)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'telefones.xlsx'
+2026-11-27 13:30:32 150 oficiais na planilha
+2026-11-27 13:31:16 tentativa 1 falhou: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "http://geoprd.sabesp.com.br/sabespwfm/", waiting until "load"
+
+2026-11-27 13:31:31 tentativa 2 falhou: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "http://geoprd.sabesp.com.br/sabespwfm/", waiting until "load"
+
+2026-11-27 13:31:46 tentativa 3 falhou: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "http://geoprd.sabesp.com.br/sabespwfm/", waiting until "load"
+
+2026-11-27 13:31:46 não consegui baixar o relatório
+2026-11-27 13:33:48 150 oficiais na planilha
+2026-11-27 13:34:04 tentativa 1 falhou: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "http://geoprd.sabesp.com.br/sabespwfm/", waiting until "load"
+
+2026-11-27 13:34:19 tentativa 2 falhou: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "http://geoprd.sabesp.com.br/sabespwfm/", waiting until "load"
+
+2026-11-27 13:34:34 tentativa 3 falhou: Page.goto: Timeout 15000ms exceeded.
+Call log:
+  - navigating to "http://geoprd.sabesp.com.br/sabespwfm/", waiting until "load"
+
+2026-11-27 13:34:35 não consegui baixar o relatório
+2026-11-27 13:35:42 150 oficiais na planilha
+2026-11-27 13:36:04 tentativa 1 falhou: Page.goto: net::ERR_CONNECTION_TIMED_OUT at http://geoprd.sabesp.com.br/sabespwfm/
+Call log:
+  - navigating to "http://geoprd.sabesp.com.br/sabespwfm/
+   Data do Plano Diário: 28/11/2026
+   Clicando em Busca (tentativa 1)...
+2026-11-27 13:36:33 tentativa 2 falhou: Page.wait_for_timeout: Target page, context or browser has been closed
+2026-11-27 13:36:34 tentativa 3 falhou: Page.goto: net::ERR_ABORTED; maybe frame was detached?
+Call log:
+  - navigating to "http://geoprd.sabesp.com.br/sabespwfm/", waiting until "domcontent
+2026-11-27 13:36:34 não consegui baixar o relatório
+2026-11-27 13:38:00 150 oficiais na planilha
+   Data do Plano Diário: 28/11/2026
+   Clicando em Busca (tentativa 1)...
+   A grade não apareceu, tentando de novo...
+   Clicando em Busca (tentativa 2)...
+   A grade não apareceu, tentando de novo...
+   Clicando em Busca (tentativa 3)...
+   A grade não apareceu, tentando de novo...
+2026-11-27 13:42:01 tentativa 1 falhou: A busca não carregou a grade depois de 3 tentativas
+   Data do Plano Diário: 28/11/2026
+   Clicando em Busca (tentativa 1)...
+2026-11-27 13:43:10 tentativa 2 falhou: Page.wait_for_timeout: Target page, context or browser has been closed
+2026-11-27 13:43:12 tentativa 3 falhou: Page.goto: net::ERR_ABORTED; maybe frame was detached?
+Call log:
+  - navigating to "http://geoprd.sabesp.com.br/sabespwfm/", waiting until "domcontent
+2026-11-27 13:43:12 não consegui baixar o relatório
+2026-11-27 14:59:10 150 oficiais na planilha
+   Data do Plano Diário: 28/11/2026
+   Clicando em Busca (tentativa 1)...
+   A grade não apareceu, tentando de novo...
+   Clicando em Busca (tentativa 2)...
+   A grade não apareceu, tentando de novo...
+   Clicando em Busca (tentativa 3)...
+   A grade não apareceu, tentando de novo...
+2026-11-27 15:02:20 tentativa 1 falhou: A busca não carregou a grade depois de 3 tentativas
+2026-11-27 15:02:37 tentativa 2 falhou: Locator.click: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator("iframe[name='mainFrame']").content_frame.get_by_text("Plano Diário", exact
+   Data do Plano Diário: 28/11/2026
+   Clicando em Busca (tentativa 1)...
+   A grade não apareceu, tentando de novo...
+   Clicando em Busca (tentativa 2)...
+   A grade não apareceu, tentando de novo...
+   Clicando em Busca (tentativa 3)...
+   A grade não apareceu, tentando de novo...
+2026-11-27 15:05:48 tentativa 3 falhou: A busca não carregou a grade depois de 3 tentativas
+2026-11-27 15:05:48 não consegui baixar o relatório
+2026-11-27 15:18:13 150 oficiais na planilha
+   Data do Plano Diário: 28/11/2026
+   Clicando em Busca (tentativa 1)...
+   A grade não apareceu, tentando de novo...
+   Clicando em Busca (tentativa 2)...
+   A grade não apareceu, tentando de novo...
+   Clicando em Busca (tentativa 3)...
+   A grade não apareceu, tentando de novo...
+2026-11-27 15:21:24 tentativa 1 falhou: A busca não carregou a grade depois de 3 tentativas
+   Data do Plano Diário: 28/11/2026
+   Clicando em Busca (tentativa 1)...
+   A grade não apareceu, tentando de novo...
+   Clicando em Busca (tentativa 2)...
+2026-11-27 15:23:20 tentativa 2 falhou: Page.wait_for_timeout: Target page, context or browser has been closed
+2026-11-27 15:23:22 tentativa 3 falhou: Locator.wait_for: Target page, context or browser has been closed
+Call log:
+  - waiting for locator("iframe[name='mainFrame']").content_frame.get_by_t
+2026-11-27 15:23:22 não consegui baixar o relatório
+2026-11-27 15:38:13 150 oficiais na planilha
+   Data do Plano Diário: 28/11/2026
+   Clicando em Busca (tentativa 1)...
+2026-11-27 15:38:45 relatório geral: espelhos\GERAL_2026-11-28_1538_ResumoDoDia_OSS_-_DEP_SAC_SUL_20261128120000.xls
+2026-11-27 15:38:45 61 equipes no relatório
+2026-11-27 15:38:46 0 já receberam hoje; 53 arquivos gerados; 97 oficiais sem espelho
+   Se aparecer o QR code, escaneie com o celular (2 minutos)...
+Traceback (most recent call last):
+  File "C:\Users\gusta\Documents\TCM - Sul\espelho.py", line 415, in <module>
+    main()
+  File "C:\Users\gusta\Documents\TCM - Sul\espelho.py", line 377, in main
+    ctx, wpp = abrir_whatsapp(p, SESSAO_ESPELHO)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\Documents\TCM - Sul\whatsapp.py", line 138, in abrir_whatsapp
+    wpp.locator("#pane-side").wait_for(state="visible", timeout=120000)
+  File "C:\Users\gusta\Documents\TCM - Sul\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 13635, in wait_for
+    self._sync(
+  File "C:\Users\gusta\Documents\TCM - Sul\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 111, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "C:\Users\gusta\Documents\TCM - Sul\.venv\Lib\site-packages\playwright\_impl\_locator.py", line 767, in wait_for
+    await self._frame.wait_for_selector(
+  File "C:\Users\gusta\Documents\TCM - Sul\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 395, in wait_for_selector
+    await self._channel.send(
+  File "C:\Users\gusta\Documents\TCM - Sul\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 78, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\Documents\TCM - Sul\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 636, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: Locator.wait_for: Target page, context or browser has been closed
+Call log:
+  - waiting for locator("#pane-side") to be visible
+
+2026-11-27 15:39:32 150 oficiais na planilha
+   Data do Plano Diário: 28/11/2026
+   Clicando em Busca (tentativa 1)...
+2026-11-27 15:40:06 relatório geral: espelhos\GERAL_2026-11-28_1540_ResumoDoDia_OSS_-_DEP_SAC_SUL_20261128120000-1.xls
+2026-11-27 15:40:06 61 equipes no relatório
+2026-11-27 15:40:07 0 já receberam hoje; 53 arquivos gerados; 97 oficiais sem espelho
+   Se aparecer o QR code, escaneie com o celular (2 minutos)...
+Traceback (most recent call last):
+  File "C:\Users\gusta\Documents\TCM - Sul\espelho.py", line 415, in <module>
+    main()
+  File "C:\Users\gusta\Documents\TCM - Sul\espelho.py", line 377, in main
+    ctx, wpp = abrir_whatsapp(p, SESSAO_ESPELHO)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\Documents\TCM - Sul\whatsapp.py", line 138, in abrir_whatsapp
+    wpp.locator("#pane-side").wait_for(state="visible", timeout=120000)
+  File "C:\Users\gusta\Documents\TCM - Sul\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 13635, in wait_for
+    self._sync(
+  File "C:\Users\gusta\Documents\TCM - Sul\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 111, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "C:\Users\gusta\Documents\TCM - Sul\.venv\Lib\site-packages\playwright\_impl\_locator.py", line 767, in wait_for
+    await self._frame.wait_for_selector(
+  File "C:\Users\gusta\Documents\TCM - Sul\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 395, in wait_for_selector
+    await self._channel.send(
+  File "C:\Users\gusta\Documents\TCM - Sul\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 78, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\gusta\Documents\TCM - Sul\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 636, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: Locator.wait_for: Target page, context or browser has been closed
+Call log:
+  - waiting for locator("#pane-side") to be visible
+
